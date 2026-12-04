@@ -9,7 +9,7 @@ export default function Precision({ t }: { t: Content }) {
   const { precision } = t;
 
   return (
-    <section className="dark overflow-hidden bg-[#00061c] text-foreground">
+    <section className="dark overflow-hidden bg-background text-foreground">
       <div className="container-page grid lg:grid-cols-2 lg:gap-16">
         <Reveal className="pt-16 lg:py-28">
           <h2 className="display-2">{precision.title}</h2>
@@ -51,9 +51,9 @@ export default function Precision({ t }: { t: Content }) {
             </div>
           </div>
           {/* Blends the photo edges into the section */}
-          <div className="absolute inset-0 bg-linear-to-r from-[#00061c] via-transparent via-20% to-transparent" />
-          <div className="absolute inset-0 bg-linear-to-l from-[#00061c] via-transparent via-15% to-transparent" />
-          <div className="absolute inset-0 bg-linear-to-t from-[#00061c] via-transparent via-20% to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-r from-background via-transparent via-20% to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-l from-background via-transparent via-15% to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-t from-background via-transparent via-20% to-transparent" />
         </div>
       </div>
     </section>

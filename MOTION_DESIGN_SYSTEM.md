@@ -1,4 +1,4 @@
-> **Outdated:** this describes the animation system used before the December 2026 redesign. Animations are now plain CSS in `src/app/globals.css`, plus short clips in `src/components/shared/LiveImage.tsx`.
+> **Outdated:** this describes the animation system used before the December 2026 redesign. Animations are now CSS in `src/app/globals.css`, Motion effects in `src/components/shared/MotionEffects.tsx` and `src/components/sections/ServiceList.tsx`, and short clips in `src/components/shared/LiveImage.tsx`.
 
 # Enterprise Motion Design System
 
@@ -412,7 +412,6 @@ npm run start
 - Industrial UI/UX Best Practices
 
 **Libraries Used:**
-- Framer Motion 11.0
 - Tailwind CSS 3.4
 - Next.js 14 App Router
 

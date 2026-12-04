@@ -18,6 +18,7 @@ export const en = {
     { id: 'contact', label: 'Contact' },
   ],
   ui: {
+    field: 'Electrical & Instrumentation Services',
     contact: 'Get in touch',
     consult: 'Request a consultation',
     whatsapp: 'Message on WhatsApp',
@@ -72,7 +73,7 @@ export const en = {
           'Instrument technicians and E&I supervisors for maintenance, shutdowns, projects and commissioning.',
         overview:
           'Shutdowns and projects need more hands than a plant keeps on its own payroll. We supply instrument technicians and supervisors who already know work permits, lockout and hazardous area practice.',
-        image: 'Safety helmets in orange, yellow, white and blue',
+        image: 'Crew in orange coveralls and helmets at an industrial site',
         details: [
           'Routine maintenance support',
           'Shutdown and turnaround manpower',
@@ -99,7 +100,7 @@ export const en = {
         description: 'Certified calibration and testing of field instruments, for accurate process control.',
         overview:
           'An instrument that reads wrong can trip a healthy plant or hide a real fault. We test transmitters and control valves against a certified reference and give you the readings from before and after.',
-        image: 'Pressure gauge and digital reference both reading 9.4 bar',
+        image: 'Pressure gauge on stainless steel process equipment',
         details: [
           'Flow transmitters (FT)',
           'Level transmitters (LT)',
@@ -126,7 +127,7 @@ export const en = {
         description: 'Every loop verified, from the field instrument to the control system.',
         overview:
           'Before start-up, each signal has to reach the right place and do the right thing. We follow every loop from the field to the control room, then test the interlocks and trips that protect the plant.',
-        image: 'Transmitter and loop calibrator both showing 12 milliamps',
+        image: 'Gloved hands testing a control panel with a multimeter',
         details: [
           'Signal verification to DCS/PLC',
           'I/O point-to-point loop checks',
@@ -153,7 +154,7 @@ export const en = {
         description: 'Fast diagnosis and repair of instrument and electrical faults, day or night.',
         overview:
           'When an instrument or circuit fails, finding the cause often takes longer than the repair. Our technicians trace the fault, fix or replace what failed, and record what was done.',
-        image: 'Spanner tightening a bolted pipe flange',
+        image: 'Technician working beside pipes and a flow meter',
         details: [
           'Fault finding and diagnostics',
           'Replacement of transmitters and control valves',
@@ -180,7 +181,7 @@ export const en = {
         description: 'Electrical technicians and supervisors trained in safety and hazardous area work.',
         overview:
           'Electrical work needs people who isolate properly and test before they touch. We supply technicians and supervisors for routine maintenance, shutdowns, new installations and urgent faults.',
-        image: 'Switchgear panels with a safety helmet in front',
+        image: 'Electrician in a blue helmet checking a wired cabinet',
         details: [
           'Routine electrical maintenance',
           'Shutdown and turnaround projects',
@@ -207,7 +208,7 @@ export const en = {
         description: 'Electrical installation, commissioning and testing for power and control systems.',
         overview:
           'We carry electrical work from the first cable tray to the final test. That means pulling and terminating cables, installing panels and earthing, then testing every circuit before handover.',
-        image: 'Multimeter reading 230 volts on a wired panel',
+        image: 'Screwdriver at a breaker terminal in a wired panel',
         details: [
           'Cable tray installation',
           'Power and control cable laying',

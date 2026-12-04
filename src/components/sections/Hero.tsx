@@ -11,7 +11,7 @@ export default function Hero({ t: { hero, ui } }: { t: Content }) {
       id="top"
       className="dark relative isolate flex min-h-svh flex-col overflow-hidden bg-background text-foreground"
     >
-      <div className="absolute inset-x-0 top-0 -z-10 h-[118vw] md:h-[86vw] lg:h-full rtl:-scale-x-100">
+      <div className="absolute inset-x-0 top-20 -z-10 h-[118vw] md:h-[86vw] lg:h-auto lg:bottom-0 rtl:-scale-x-100">
         <LiveImage
           image={plant}
           steam={steam}

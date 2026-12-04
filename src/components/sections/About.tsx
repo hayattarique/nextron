@@ -20,7 +20,7 @@ export default function About({ t: { about } }: { t: Content }) {
             aria-hidden="true"
             className="signal-line absolute start-0 top-[0.4375rem] hidden h-0.5 w-full origin-left bg-linear-to-r from-brand to-primary lg:block rtl:origin-right rtl:bg-linear-to-l"
           />
-          <ol className="grid gap-6 sm:grid-cols-2 sm:gap-10 lg:grid-cols-4 lg:gap-8">
+          <ol data-rise className="grid gap-6 sm:grid-cols-2 sm:gap-10 lg:grid-cols-4 lg:gap-8">
             {about.stages.map(({ title, text }) => (
               <li key={title} className="relative max-sm:grid max-sm:grid-cols-[1rem_1fr] max-sm:gap-x-4">
                 <span

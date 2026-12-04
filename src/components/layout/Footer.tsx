@@ -81,7 +81,7 @@ export default function Footer({ t }: { t: Content }) {
         <p>
           {t.footer.credit}{' '}
           <a href="https://esparksit.com" target="_blank" rel="noopener noreferrer" className={`${link} text-foreground`}>
-            esparksit.com
+            ESPARKS IT
           </a>
         </p>
         </div>

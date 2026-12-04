@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from 'next';
+import { Intro } from '@/components/layout/Intro';
+import { MotionEffects } from '@/components/shared/MotionEffects';
 import { servicePath, type Content } from '@/content';
 import { businessId, mapsHref, siteConfig } from '@/lib/config';
 
@@ -11,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#081121',
+  themeColor: '#0a1f47',
 };
 
 /** The page shell shared by both languages. */
@@ -54,10 +56,12 @@ export function Document({ t, fontClass, children }: { t: Content; fontClass: st
   };
 
   return (
-    <html lang={t.lang} dir={t.dir} className={fontClass} data-scroll-behavior="smooth">
+    <html lang={t.lang} dir={t.dir} className={fontClass} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
+        <Intro field={t.ui.field} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
         {children}
+        <MotionEffects />
       </body>
     </html>
   );

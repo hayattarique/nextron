@@ -20,7 +20,7 @@ export default function WhyUs({ t: { why, ui } }: { t: Content }) {
           <h2 className="display-2">{why.title}</h2>
         </Reveal>
 
-        <ul className="grid gap-6 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-12 lg:row-span-2 lg:content-between">
+        <ul data-rise className="grid gap-6 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-12 lg:row-span-2 lg:content-between">
           {why.items.map(({ icon, title, text }) => {
             const Icon = icons[icon];
             return (

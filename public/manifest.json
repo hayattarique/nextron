@@ -4,8 +4,8 @@
   "description": "Electrical & Instrumentation Excellence for Critical Industries",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#081121",
-  "theme_color": "#081121",
+  "background_color": "#0a1f47",
+  "theme_color": "#0a1f47",
   "icons": [
     {
       "src": "/icon.svg",

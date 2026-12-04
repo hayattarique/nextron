@@ -118,6 +118,7 @@ Each service includes expandable details, technical capabilities, and smooth ani
 | **React** | 19.3 | UI library |
 | **TypeScript** | 6.0 | Type-safe development |
 | **Tailwind CSS** | 4.3 | Utility-first styling |
+| **Motion** | 15.0 | Scroll and hover animations (formerly Framer Motion), loaded after the page |
 | **Lucide React** | Latest | Modern icon library |
 | **shadcn/ui** | Latest | Accessible buttons, forms, menu and accordion |
 

@@ -97,7 +97,7 @@ export function ServicePage({ t, id }: { t: Content; id: string }) {
         </section>
 
         <section className="section-space">
-          <div className="container-page grid gap-12 md:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr] lg:gap-14">
+          <div data-rise className="container-page grid gap-12 md:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr] lg:gap-14">
             <List title={t.services.doTitle} items={service.details} />
             <List title={t.services.getTitle} items={service.capabilities} />
             <div className="rounded-xl border bg-card p-6 md:col-span-2 md:p-8 lg:col-span-1 lg:self-start">

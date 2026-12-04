@@ -35,7 +35,7 @@ export default function Industries({ t: { industries, ui } }: { t: Content }) {
           <p className="lead">{industries.text}</p>
         </Reveal>
 
-        <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 md:mt-14 lg:grid-cols-3 lg:gap-5">
+        <ul data-rise className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 md:mt-14 lg:grid-cols-3 lg:gap-5">
           {industries.items.map(({ id, name, text, image }) => (
             <li key={id} className={`${card} aspect-[4/5] p-4 max-sm:first:col-span-2 max-sm:first:aspect-[3/2] sm:p-6`}>
               <LiveImage {...media[id]} video={`/media/plant-${id}.mp4`} alt={image} sizes={sizes} className="-z-10" />

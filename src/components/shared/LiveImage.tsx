@@ -2,22 +2,10 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Image, { type StaticImageData } from 'next/image';
+import { canPlayMotion } from '@/lib/device';
 import { cn } from '@/lib/utils';
 
 const steamSizes = '640px';
-
-type Connection = { saveData?: boolean; effectiveType?: string };
-
-/** Motion is an extra. Slow devices, slow networks and people who prefer less motion keep the still image. */
-function canPlayMotion() {
-  const { connection, deviceMemory, hardwareConcurrency } = navigator as Navigator & {
-    connection?: Connection;
-    deviceMemory?: number;
-  };
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
-  if (connection?.saveData || /2g/.test(connection?.effectiveType ?? '')) return false;
-  return (deviceMemory ?? 8) > 2 && (hardwareConcurrency ?? 8) > 2;
-}
 
 /**
  * A sharp still image with steam and flame on top, as a short silent clip that fades in and plays while on screen.

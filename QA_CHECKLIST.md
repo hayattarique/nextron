@@ -34,7 +34,7 @@ English and Arabic home pages and the loop checking service page were tested at 
 | Lighthouse, desktop | 100 performance, accessibility, best practices and SEO |
 | 6x slower CPU on slow 4G | Text visible in 0.9 s, scrolls at 48 fps |
 | 4x slower CPU, no graphics card | Text visible in 0.3 s, scrolls at 46 fps |
-| Download before the page is ready | 579 KB |
+| Download before the page is ready | 585 KB |
 
 ## Still to check by hand
 

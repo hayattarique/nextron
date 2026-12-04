@@ -31,21 +31,21 @@
 }
 
 .dark {
-  --background: #081121;
+  --background: #0a1f47;
   --foreground: #edf2f9;
-  --card: #0d1a30;
+  --card: #102a5a;
   --card-foreground: #edf2f9;
-  --popover: #12213b;
+  --popover: #143168;
   --popover-foreground: #edf2f9;
-  --secondary: #16263f;
+  --secondary: #1a3a75;
   --secondary-foreground: #edf2f9;
-  --muted: #12213b;
-  --muted-foreground: #a3b4cc;
-  --accent: #1b2d4b;
+  --muted: #143168;
+  --muted-foreground: #b4c4df;
+  --accent: #1f4284;
   --accent-foreground: #edf2f9;
   --destructive: #ff8a80;
-  --border: #22344f;
-  --input: #5b7293;
+  --border: #2a4a87;
+  --input: #7390c2;
   --ring: #7ab0ff;
   --brand: #7ab0ff;
 }
@@ -87,7 +87,7 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
-    background: #081121;
+    background: #0a1f47;
   }
 
   body {
@@ -224,6 +224,134 @@
   34%,
   100% {
     transform: translateX(560px);
+  }
+}
+
+/* Opening: see Intro.tsx. */
+@property --loaded {
+  syntax: '<integer>';
+  inherits: false;
+  initial-value: 0;
+}
+
+.intro {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  place-items: center;
+  overflow: hidden;
+}
+
+.intro-sheet {
+  background: radial-gradient(circle at center, #16397c, var(--background) min(60vw, 26rem));
+}
+
+[data-intro] .intro {
+  display: grid;
+}
+
+.intro-logo,
+.intro-rest {
+  opacity: 0;
+}
+
+.intro-percent::after {
+  counter-reset: loaded var(--loaded);
+  content: counter(loaded) '%';
+}
+
+[data-intro='play'] {
+  .intro-sheet {
+    animation: intro-hide 0.4s 2.48s ease-in-out forwards;
+  }
+  .intro-logo {
+    animation:
+      intro-enter 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+      intro-dissolve 0.5s 2.2s cubic-bezier(0.4, 0, 0.6, 1) forwards;
+  }
+  .intro-rest {
+    animation:
+      intro-enter 0.5s 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+      intro-hide 0.2s 2.1s linear forwards;
+  }
+  .intro-bar {
+    animation: intro-fill 1.55s 0.4s ease-in-out both;
+  }
+  .intro-percent::after {
+    animation: intro-count 1.55s 0.4s ease-in-out both;
+  }
+  .intro-dot {
+    animation: intro-pulse 0.9s ease-in-out infinite;
+  }
+}
+
+@keyframes intro-enter {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes intro-dissolve {
+  to {
+    opacity: 0;
+    transform: scale(1.18);
+    filter: blur(10px);
+  }
+}
+
+/* The bar and the number fill in the same steps. */
+@keyframes intro-fill {
+  from {
+    transform: translateX(-100%);
+  }
+  22% {
+    transform: translateX(-82%);
+  }
+  45% {
+    transform: translateX(-55%);
+  }
+  70% {
+    transform: translateX(-28%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes intro-count {
+  from {
+    --loaded: 0;
+  }
+  22% {
+    --loaded: 18;
+  }
+  45% {
+    --loaded: 45;
+  }
+  70% {
+    --loaded: 72;
+  }
+  to {
+    --loaded: 100;
+  }
+}
+
+@keyframes intro-pulse {
+  50% {
+    opacity: 0.3;
+    transform: scale(0.75);
+  }
+}
+
+@keyframes intro-hide {
+  to {
+    opacity: 0;
   }
 }
 

@@ -11,7 +11,7 @@ export default function Logo({ className, preload = false }: { className?: strin
 
   return (
     <span className={cn('relative block w-28', className)}>
-      <Image src={logo} alt="Nextron Electrical & Instrumentation" sizes="200px" preload={preload} className="h-auto w-full" />
+      <Image src={logo} alt="Nextron Electrical & Instrumentation" sizes="320px" preload={preload} className="h-auto w-full" />
       <svg viewBox="0 0 640 369" fill="none" className="absolute inset-0 size-full overflow-visible" aria-hidden="true">
         <clipPath id={letters}>
           <path d="M142 229 256 0H337L378 66 355 112 305 60 228 229ZM311 229 378 0H470L387 229Z" />

@@ -57,14 +57,9 @@ export default function Header({ nav, ui, home = '', translation }: Props) {
   // Every page has its own contact section.
   const links = nav.map(({ id, label }) => ({ id, label, href: id === 'contact' ? '#contact' : `${home}#${id}` }));
   const current = translation.startsWith('/ar') ? 'en' : 'ar';
-  const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState('');
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -80,18 +75,12 @@ export default function Header({ nav, ui, home = '', translation }: Props) {
       if (section) observer.observe(section);
     });
 
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      observer.disconnect();
-    };
+    return () => observer.disconnect();
   }, [nav]);
 
   return (
     <header
-      className={cn(
-        'dark fixed inset-x-0 top-0 z-40 border-b text-foreground',
-        scrolled ? 'border-border bg-background' : 'border-transparent bg-origin-border bg-linear-to-b from-background/85 to-background/0',
-      )}
+      className="dark fixed inset-x-0 top-0 z-40 border-b bg-background text-foreground"
     >
       <div className="container-page flex h-20 items-center justify-between gap-6">
         <Link href={home || '#top'} aria-label={ui.homeLink} className="rounded-md">

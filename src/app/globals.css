@@ -75,8 +75,6 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-brand: var(--brand);
-  --animate-accordion-down: accordion-down 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-  --animate-accordion-up: accordion-up 0.22s ease-out;
 }
 
 @layer base {

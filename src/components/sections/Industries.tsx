@@ -3,6 +3,7 @@ import { ActionCard } from '@/components/shared/ActionCard';
 import { LiveImage } from '@/components/shared/LiveImage';
 import { Reveal } from '@/components/shared/Reveal';
 import site from '@/images/hero-plant.webp';
+import type { Content } from '@/content';
 import fertilizerSteam from '@/images/plant-fertilizer-steam.webp';
 import fertilizer from '@/images/plant-fertilizer.webp';
 import oilGasSteam from '@/images/plant-oilgas-steam.webp';
@@ -13,45 +14,37 @@ import powerSteam from '@/images/plant-power-steam.webp';
 import power from '@/images/plant-power.webp';
 import refinerySteam from '@/images/plant-refinery-steam.webp';
 import refinery from '@/images/plant-refinery.webp';
-import { industries } from '@/lib/data';
 
-const media: Record<string, { image: StaticImageData; steam: StaticImageData; video: string; alt: string }> = {
-  'oil-gas-processing': { image: oilGas, steam: oilGasSteam, video: '/media/plant-oilgas.mp4', alt: 'Gas processing plant at dusk with a lit flare' },
-  petrochemical: { image: petrochemical, steam: petrochemicalSteam, video: '/media/plant-petrochemical.mp4', alt: 'Spherical storage tanks at dusk' },
-  'power-generation': { image: power, steam: powerSteam, video: '/media/plant-power.mp4', alt: 'Combined cycle power units with steam rising' },
-  refineries: { image: refinery, steam: refinerySteam, video: '/media/plant-refinery.mp4', alt: 'Refinery columns lit at dusk' },
-  'fertilizer-chemical': { image: fertilizer, steam: fertilizerSteam, video: '/media/plant-fertilizer.mp4', alt: 'Fertilizer tower and silos at dusk' },
+const media: Record<string, { image: StaticImageData; steam: StaticImageData }> = {
+  oilgas: { image: oilGas, steam: oilGasSteam },
+  petrochemical: { image: petrochemical, steam: petrochemicalSteam },
+  power: { image: power, steam: powerSteam },
+  refinery: { image: refinery, steam: refinerySteam },
+  fertilizer: { image: fertilizer, steam: fertilizerSteam },
 };
 
 const sizes = '(min-width: 80rem) 400px, (min-width: 64rem) 32vw, (min-width: 40rem) 48vw, 92vw';
-const card = 'relative isolate flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-xl p-6';
+const card = 'dark relative isolate flex flex-col justify-end overflow-hidden rounded-xl text-foreground';
 
-export default function Industries() {
+export default function Industries({ t: { industries, ui } }: { t: Content }) {
   return (
     <section id="industries" className="section-space">
       <div className="container-page">
         <Reveal className="grid gap-6 lg:grid-cols-[1.15fr_1fr] lg:gap-20">
-          <h2 className="display-2">Built for plants that can&apos;t afford to stop</h2>
-          <p className="lead">
-            Every sector has its own risks and rules. We work to API, IEC, NEC and ISA standards, and to your own
-            specifications.
-          </p>
+          <h2 className="display-2">{industries.title}</h2>
+          <p className="lead">{industries.text}</p>
         </Reveal>
 
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 md:mt-16 lg:grid-cols-3 lg:gap-5">
-          {industries.map(({ id, name, description }) => (
-            <li key={id} className={`dark text-foreground ${card}`}>
-              <LiveImage
-                {...media[id]}
-                sizes={sizes}
-                className="-z-10"
-              />
-              <div className="absolute inset-x-0 bottom-0 -z-10 h-3/5 bg-linear-to-t from-background via-background/80 to-transparent" />
-              <h3 className="text-xl font-semibold [font-stretch:108%]">{name}</h3>
-              <p className="mt-2 min-h-[2lh] text-foreground/85 sm:min-h-[3lh] xl:min-h-[2lh]">{description}</p>
+        <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 md:mt-14 lg:grid-cols-3 lg:gap-5">
+          {industries.items.map(({ id, name, text, image }) => (
+            <li key={id} className={`${card} aspect-[4/5] p-4 max-sm:first:col-span-2 max-sm:first:aspect-[3/2] sm:p-6`}>
+              <LiveImage {...media[id]} video={`/media/plant-${id}.mp4`} alt={image} sizes={sizes} className="-z-10" />
+              <div className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-linear-to-t from-background/95 via-background/70 via-50% to-transparent" />
+              <h3 className="leading-snug font-semibold sm:text-xl sm:[font-stretch:108%]">{name}</h3>
+              <p className="mt-2 hidden text-foreground/85 sm:block sm:min-h-[3lh] xl:min-h-[2lh]">{text}</p>
             </li>
           ))}
-          <li className={`dark text-foreground ${card}`}>
+          <li className={`${card} p-6 max-sm:col-span-2 max-sm:pt-28 sm:aspect-[4/5]`}>
             <Image
               src={site}
               alt=""
@@ -61,16 +54,7 @@ export default function Industries() {
               className="-z-10 object-cover object-[22%_50%]"
             />
             <div className="absolute inset-0 -z-10 bg-linear-to-t from-background via-background/85 via-55% to-background/20" />
-            <ActionCard
-              title="Running a different kind of plant?"
-              points={[
-                'Shutdown and project crews',
-                'Calibration and loop checks',
-                'Installation and testing',
-                'Maintenance and repairs',
-                '24/7 emergency response',
-              ]}
-            />
+            <ActionCard {...industries.other} action={ui.consult} />
           </li>
         </ul>
       </div>

@@ -21,6 +21,9 @@ export const siteConfig = {
   },
 } as const;
 
+/** Ties every page's search data to the same business. */
+export const businessId = `${siteConfig.url}/#business`;
+
 export const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, '')}`;
 
 export const whatsappHref = `https://wa.me/${siteConfig.contact.whatsapp.replace(/\D/g, '')}`;

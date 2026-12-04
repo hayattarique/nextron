@@ -1,50 +1,55 @@
-import { Check } from 'lucide-react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
+import { KeepHyphens } from '@/components/shared/KeepHyphens';
 import { Reveal } from '@/components/shared/Reveal';
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { services } from '@/lib/data';
+import { servicePath, type Content } from '@/content';
+import { serviceImages } from '@/images/services';
+import { cn } from '@/lib/utils';
 
-function CheckList({ title, items }: { title: string; items: string[] }) {
-  return (
-    <div>
-      <h4 className="font-semibold">{title}</h4>
-      <ul className="mt-3 space-y-2.5 text-muted-foreground">
-        {items.map((item) => (
-          <li key={item} className="flex gap-2.5">
-            <Check className="mt-1 size-4 shrink-0 text-brand" aria-hidden="true" />
-            {item}
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-export default function Services() {
+export default function Services({ t }: { t: Content }) {
   return (
     <section id="services" className="section-space bg-card">
       <div className="container-page">
         <Reveal className="max-w-3xl">
-          <h2 className="display-2">Electrical and instrumentation services for critical operations</h2>
+          <h2 className="display-2">{t.services.title}</h2>
         </Reveal>
 
-        <Accordion type="single" collapsible defaultValue={services[0].id} className="mt-12 border-t md:mt-16">
-          {services.map((service) => (
-            <AccordionItem key={service.id} value={service.id}>
-              <AccordionTrigger className="group items-center py-6 hover:no-underline md:py-7 [&>svg]:size-5">
-                <span className="grid flex-1 gap-2 md:grid-cols-[2fr_3fr] md:items-baseline md:gap-10">
-                  <span className="text-xl font-semibold transition-colors [font-stretch:108%] group-hover:text-brand md:text-2xl">
-                    {service.title}
-                  </span>
-                  <span className="text-base font-normal text-muted-foreground">{service.description}</span>
+        {/* On wide screens every image sits in the same frame beside the list. The row in use shows its own. */}
+        <ul className="relative mt-8 md:mt-14 lg:pe-[calc(48%+3.5rem)]">
+          {t.services.items.map(({ id, title, description, image }, index) => (
+            <li key={id} className="border-b first:border-t">
+              <Link href={servicePath(t, id)} className="group flex items-center gap-4 py-3 outline-offset-4 sm:gap-6 lg:py-6">
+                <span
+                  className={cn(
+                    'relative size-18 shrink-0 overflow-hidden rounded-lg sm:size-24',
+                    'lg:pointer-events-none lg:absolute lg:inset-y-0 lg:end-0 lg:size-auto lg:w-[48%] lg:rounded-xl',
+                    index > 0 && 'lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-visible:opacity-100',
+                  )}
+                >
+                  <Image
+                    src={serviceImages[id].src}
+                    alt={image}
+                    fill
+                    sizes="(min-width: 64rem) 900px, 160px"
+                    placeholder="blur"
+                    className={cn('object-cover', serviceImages[id].position)}
+                  />
                 </span>
-              </AccordionTrigger>
-              <AccordionContent className="grid gap-8 pb-10 text-base sm:grid-cols-2 md:pl-[calc(40%+0.6rem)]">
-                <CheckList title="What we do" items={service.details} />
-                <CheckList title="What you get" items={service.capabilities} />
-              </AccordionContent>
-            </AccordionItem>
+                <span className="flex-1">
+                  <span className="block text-lg leading-snug font-semibold transition-colors [font-stretch:108%] group-hover:text-brand md:text-xl">
+                    <KeepHyphens text={title} />
+                  </span>
+                  <span className="mt-1.5 hidden text-muted-foreground sm:block">{description}</span>
+                </span>
+                <ArrowRight
+                  className="size-5 shrink-0 text-muted-foreground transition-[color,translate] group-hover:translate-x-1 group-hover:text-brand rtl:rotate-180 rtl:group-hover:-translate-x-1"
+                  aria-hidden="true"
+                />
+              </Link>
+            </li>
           ))}
-        </Accordion>
+        </ul>
       </div>
     </section>
   );

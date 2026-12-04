@@ -51,7 +51,7 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --font-sans: var(--font-site), system-ui, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -102,6 +102,15 @@
 
   p {
     text-wrap: pretty;
+  }
+
+  /* Arabic letters join up, so spacing between them must stay at zero. Its tall marks need looser lines. */
+  [dir='rtl'] * {
+    letter-spacing: 0 !important;
+  }
+
+  [dir='rtl'] :is(h1, h2, h3) {
+    line-height: 1.35 !important;
   }
 
   ::selection {

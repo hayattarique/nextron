@@ -20,8 +20,9 @@ function canPlayMotion() {
 }
 
 /**
- * A sharp still image with light layers on top: steam and flame as a small still, replaced by a short silent clip
- * while it is on screen. The layers are black apart from the steam, so "screen" blending leaves the image crisp.
+ * A sharp still image with steam and flame on top, as a short silent clip that fades in and plays while on screen.
+ * Devices that can't play it get a still of the steam instead, so nobody sees moving steam stand still first.
+ * Both layers are black apart from the steam, so "screen" blending leaves the image crisp.
  */
 export function LiveImage({
   image,
@@ -43,26 +44,31 @@ export function LiveImage({
   priority?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [allowed, setAllowed] = useState(false);
+  const [steamLayer, setSteamLayer] = useState<'none' | 'still' | 'clip'>('none');
   const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
     const root = ref.current;
-    if (!root || !canPlayMotion()) return;
+    if (!root) return;
+    if (!canPlayMotion()) {
+      // Read after the first paint: the server can't know what this device can play.
+      const frame = requestAnimationFrame(() => setSteamLayer('still'));
+      return () => cancelAnimationFrame(frame);
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         const clip = root.querySelector('video');
         if (!entry.isIntersecting) return clip?.pause();
         if (clip) void clip.play().catch(() => {});
-        else setAllowed(true);
+        else setSteamLayer('clip');
       },
       { threshold: 0.4 },
     );
-    // The first screen settles before any clip starts downloading.
+    // The main image gets on screen first, then the clips. A longer wait would make the steam arrive late.
     let timer: ReturnType<typeof setTimeout>;
     const start = () => {
-      timer = setTimeout(() => observer.observe(root), priority ? 2500 : 0);
+      timer = setTimeout(() => observer.observe(root), priority ? 300 : 0);
     };
     if (document.readyState === 'complete') start();
     else window.addEventListener('load', start, { once: true });
@@ -74,6 +80,15 @@ export function LiveImage({
     };
   }, [priority]);
 
+  // Some phones refuse to play clips, for example in Low Power Mode.
+  useEffect(() => {
+    if (steamLayer !== 'clip') return;
+    ref.current
+      ?.querySelector('video')
+      ?.play()
+      .catch((error: DOMException) => error.name === 'NotAllowedError' && setSteamLayer('still'));
+  }, [steamLayer]);
+
   // A device that can't keep up goes back to the still image.
   useEffect(() => {
     if (!playing) return;
@@ -81,7 +96,7 @@ export function LiveImage({
       const quality = ref.current?.querySelector('video')?.getVideoPlaybackQuality?.();
       if (quality && quality.totalVideoFrames > 24 && quality.droppedVideoFrames / quality.totalVideoFrames > 0.25) {
         setPlaying(false);
-        setAllowed(false);
+        setSteamLayer('still');
       }
     }, 4000);
     return () => clearTimeout(timer);
@@ -100,25 +115,28 @@ export function LiveImage({
         quality={90}
         className={cn('object-cover', position)}
       />
-      {!playing && <Image src={steam} alt="" fill sizes={steamSizes} className={cn('object-cover mix-blend-screen', position)} />}
-      {allowed && (
-        <video
-          src={video}
-          muted
-          loop
-          autoPlay
-          playsInline
-          disablePictureInPicture
-          aria-hidden="true"
-          tabIndex={-1}
-          onPlaying={() => setPlaying(true)}
-          onError={() => setAllowed(false)}
-          className={cn(
-            'absolute inset-0 size-full object-cover mix-blend-screen',
-            position,
-            playing ? 'opacity-100' : 'opacity-0',
-          )}
-        />
+      {steamLayer === 'still' && <Image src={steam} alt="" fill sizes={steamSizes} className={cn('object-cover mix-blend-screen', position)} />}
+      {steamLayer === 'clip' && (
+        // Steam and flames stay near the top, so the lower part of the clip is never drawn.
+        <div className="absolute inset-x-0 top-0 h-[70%] overflow-hidden">
+          <video
+            src={video}
+            muted
+            loop
+            autoPlay
+            playsInline
+            disablePictureInPicture
+            aria-hidden="true"
+            tabIndex={-1}
+            onPlaying={() => setPlaying(true)}
+            onError={() => setSteamLayer('still')}
+            className={cn(
+              'absolute inset-x-0 top-0 h-[calc(100%/0.7)] w-full object-cover mix-blend-screen transition-opacity duration-700',
+              position,
+              playing ? 'opacity-100' : 'opacity-0',
+            )}
+          />
+        </div>
       )}
     </div>
   );

@@ -1,6 +1,5 @@
 export const siteConfig = {
   name: 'Nextron Electrical & Instrumentation',
-  description: 'Leading provider of electrical and instrumentation services for oil & gas, petrochemical, and industrial facilities.',
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://nextronei.com',
   contact: {
     email:     process.env.NEXT_PUBLIC_CONTACT_EMAIL     ?? 'info@nextronei.com',

@@ -7,10 +7,10 @@ This is a premium, production-ready corporate website for Nextron Electrical & I
 ## Technology Stack
 
 ### Core Technologies
-- **Framework**: Next.js 14 (App Router)
+- **Framework**: Next.js 16 (App Router)
 - **Language**: TypeScript 5.3+
-- **Styling**: Tailwind CSS 3.4
-- **Animations**: Framer Motion 11
+- **Styling**: Tailwind CSS 4
+- **Animations**: Motion 14
 - **Icons**: Lucide React
 
 ### Key Features
@@ -58,7 +58,7 @@ nextron/
 │       └── index.ts       # TypeScript definitions
 ├── .env.example           # Environment variables template
 ├── next.config.js         # Next.js configuration
-├── tailwind.config.ts     # Tailwind configuration
+├── src/app/globals.css    # Tailwind configuration
 ├── tsconfig.json          # TypeScript configuration
 ├── package.json           # Dependencies
 ├── README.md              # Project README
@@ -142,7 +142,7 @@ export const commitments: Commitment[] = [...]
 
 ## Animation Standards
 
-### Framer Motion Patterns
+### Motion Patterns
 
 **Scroll Reveal:**
 ```typescript
@@ -284,7 +284,7 @@ npm run lint
 
 ### Changing Colors
 
-Edit `tailwind.config.ts`:
+Edit `src/app/globals.css`:
 ```typescript
 colors: {
   industrial: {
@@ -367,7 +367,7 @@ npm install package-name@latest
 - Check for missing dependencies
 
 **Issue: Animations not working**
-- Verify Framer Motion is installed
+- Verify Motion is installed
 - Check browser compatibility
 - Ensure `useInView` ref is attached
 
@@ -382,7 +382,7 @@ For questions or issues:
 - Review this documentation
 - Check Next.js documentation
 - Review Tailwind CSS documentation
-- Check Framer Motion documentation
+- Check Motion documentation
 
 ## License
 

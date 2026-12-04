@@ -1,73 +1,58 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter } from 'next/font/google';
+import { Archivo } from 'next/font/google';
 import './globals.css';
-import { MotionPreferenceProvider } from '@/providers/MotionPreferenceProvider';
+import { siteConfig } from '@/lib/config';
 
-const inter = Inter({ 
+const archivo = Archivo({
   subsets: ['latin'],
-  variable: '--font-inter',
+  axes: ['wdth'],
+  variable: '--font-archivo',
   display: 'swap',
 });
 
+const title = 'Nextron | Electrical & Instrumentation Services in Yanbu, Saudi Arabia';
+const description =
+  'Skilled E&I technicians, calibration, loop checking and maintenance for oil and gas, petrochemical and power plants. Based in Yanbu, with 24/7 emergency support.';
+
 export const metadata: Metadata = {
-  title: 'Nextron Electrical & Instrumentation | Oil & Gas Engineering Excellence',
-  description: 'Leading provider of electrical and instrumentation services for oil & gas, petrochemical, and industrial facilities. Expert commissioning, maintenance, and engineering solutions for critical operations.',
-  keywords: [
-    'electrical services oil and gas',
-    'instrumentation services',
-    'industrial commissioning',
-    'plant maintenance',
-    'petrochemical electrical',
-    'refinery instrumentation',
-    'power generation services',
-    'E&I contractor',
-    'shutdown services',
-    'DCS SCADA integration'
-  ],
-  authors: [{ name: 'Nextron Electrical & Instrumentation' }],
-  creator: 'Nextron Electrical & Instrumentation',
-  publisher: 'Nextron Electrical & Instrumentation',
-  formatDetection: {
-    email: false,
-    address: false,
-    telephone: false,
-  },
-  openGraph: {
-    title: 'Nextron Electrical & Instrumentation',
-    description: 'Electrical & Instrumentation Excellence for Critical Industries',
-    type: 'website',
-    locale: 'en_US',
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
+  metadataBase: new URL(siteConfig.url),
+  title,
+  description,
+  alternates: { canonical: '/' },
+  manifest: '/manifest.json',
+  formatDetection: { email: false, address: false, telephone: false },
+  openGraph: { title, description, url: '/', siteName: siteConfig.name, type: 'website', locale: 'en_US' },
+  twitter: { card: 'summary_large_image', title, description },
 };
 
 export const viewport: Viewport = {
-  width: 'device-width',
-  initialScale: 1,
-  maximumScale: 5,
+  themeColor: '#081121',
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: siteConfig.name,
+  description,
+  url: siteConfig.url,
+  image: `${siteConfig.url}/opengraph-image`,
+  email: siteConfig.contact.email,
+  telephone: siteConfig.contact.phone,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '7646 Ibn Nasr Street, Al Hawra District',
+    addressLocality: 'Yanbu',
+    addressCountry: 'SA',
+  },
+  openingHours: 'Su-Th 08:00-20:00',
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={inter.variable}>
-      <body className="overflow-x-hidden">
-        <MotionPreferenceProvider>
-          {children}
-        </MotionPreferenceProvider>
+    <html lang="en" className={archivo.variable} data-scroll-behavior="smooth">
+      <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+        {children}
       </body>
     </html>
   );

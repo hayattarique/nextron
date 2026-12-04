@@ -19,7 +19,6 @@ export interface WhyChooseItem {
   title: string;
   description: string;
   icon: string;
-  stats?: string;
 }
 
 export interface Commitment {
@@ -27,15 +26,6 @@ export interface Commitment {
   title: string;
   description: string;
   icon: string;
-}
-
-export interface ContactFormData {
-  name: string;
-  email: string;
-  company: string;
-  phone: string;
-  subject: string;
-  message: string;
 }
 
 export interface NavLink {

@@ -9,7 +9,6 @@
 [![Next.js](https://img.shields.io/badge/Next.js-14-black)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.3-blue)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4-38bdf8)](https://tailwindcss.com/)
-[![Framer Motion](https://img.shields.io/badge/Framer_Motion-11-ff69b4)](https://www.framer.com/motion/)
 
 </div>
 
@@ -26,7 +25,7 @@ A production-ready, enterprise-grade corporate website for Nextron Electrical & 
 ### 🎨 Premium Design
 - **Dark Industrial Theme** - Professional, technical aesthetic
 - **Custom Color Palette** - Navy, steel, and electric blue
-- **Premium Animations** - Framer Motion scroll reveals and interactions
+- **Living images** - Short silent clips, with still images on slow devices
 - **Glass-morphism Effects** - Modern card designs with backdrop blur
 - **Responsive Design** - Flawless on mobile, tablet, and desktop
 
@@ -115,20 +114,20 @@ Each service includes expandable details, technical capabilities, and smooth ani
 
 | Technology | Version | Purpose |
 |-----------|---------|---------|
-| **Next.js** | 14.2 | React framework with App Router |
-| **React** | 18.3 | UI library |
-| **TypeScript** | 5.3 | Type-safe development |
-| **Tailwind CSS** | 3.4 | Utility-first styling |
-| **Framer Motion** | 11.0 | Premium animations |
+| **Next.js** | 16.5 | React framework with App Router |
+| **React** | 19.3 | UI library |
+| **TypeScript** | 6.0 | Type-safe development |
+| **Tailwind CSS** | 4.3 | Utility-first styling |
 | **Lucide React** | Latest | Modern icon library |
+| **shadcn/ui** | Latest | Accessible buttons, forms, menu and accordion |
 
 ---
 
 ## 🚀 Quick Start
 
 ### Prerequisites
-- Node.js 18+ 
-- npm 9+
+- Node.js 26
+- npm 11+
 
 ### Installation
 
@@ -192,10 +191,10 @@ nextron/
 ├── Configuration Files
 │   ├── package.json         # Dependencies & scripts
 │   ├── tsconfig.json        # TypeScript configuration
-│   ├── tailwind.config.ts   # Tailwind theme & design system
+│   ├── src/app/globals.css  # Tailwind theme & design system
 │   ├── next.config.js       # Next.js configuration
 │   ├── postcss.config.js    # PostCSS setup
-│   ├── .eslintrc.json       # ESLint rules
+│   ├── eslint.config.mjs      # ESLint rules
 │   └── .env.example         # Environment variables template
 └── Documentation
     ├── README.md            # This file
@@ -257,7 +256,7 @@ export const commitments: Commitment[] = [...]
 
 ### Update Styling
 
-Modify `tailwind.config.ts` for design changes:
+Modify `src/app/globals.css` for design changes:
 
 ```typescript
 colors: {
@@ -388,7 +387,7 @@ Proprietary - Nextron Electrical & Instrumentation
 
 **Built with enterprise-grade standards**
 
-Next.js 14 • TypeScript • Tailwind CSS • Framer Motion
+Next.js 16 • TypeScript • Tailwind CSS
 
 *Engineered for Excellence*
 

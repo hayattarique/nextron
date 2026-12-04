@@ -162,21 +162,18 @@ export const whyChooseItems: WhyChooseItem[] = [
     title: 'Fast Mobilization',
     description: 'Rapid deployment of trained technicians and supervisors to meet urgent operational needs.',
     icon: 'Clock',
-    stats: '24/7 readiness',
   },
   {
     id: 'experienced-techs',
     title: 'Experienced Technicians',
     description: 'Skilled E&I professionals with hands-on field experience across oil & gas, petrochemical, and power sectors.',
     icon: 'Users',
-    stats: 'Certified teams',
   },
   {
     id: 'documentation',
     title: 'Documentation & Reporting',
     description: 'Accurate as-found/as-left reports, loop folders, and full service documentation for complete traceability.',
     icon: 'FileCheck',
-    stats: 'Full traceability',
   },
   {
     id: 'safe-execution',
@@ -229,6 +226,6 @@ export const navLinks = [
   { href: '#about', label: 'About' },
   { href: '#services', label: 'Services' },
   { href: '#industries', label: 'Industries' },
-  { href: '#why-choose', label: 'Why Choose Us' },
+  { href: '#why-choose', label: 'Why us' },
   { href: '#contact', label: 'Contact' },
 ];

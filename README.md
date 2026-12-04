@@ -160,9 +160,8 @@ npm run lint     # Run ESLint
 ```
 nextron/
 ├── public/                    # Static assets
-│   ├── robots.txt            # SEO robots configuration
 │   ├── manifest.json         # PWA manifest
-│   └── icon.svg              # Site icon/logo
+│   └── icon-512.png          # App icon
 ├── src/
 │   ├── app/                  # Next.js App Router
 │   │   ├── layout.tsx        # Root layout with SEO metadata

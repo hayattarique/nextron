@@ -29,11 +29,11 @@ Run on the production build, 4 December 2026, in Chrome. Phone and tablet sizes 
 
 | Test | Result |
 |---|---|
-| Lighthouse, phone | 100 performance, accessibility, best practices and SEO |
+| Lighthouse, phone | 99 performance, 100 accessibility, best practices and SEO |
 | Lighthouse, desktop | 100 performance, accessibility, best practices and SEO |
-| 6x slower CPU on slow 4G | Text visible in 0.8 s, scrolls at 60 fps |
+| 6x slower CPU on slow 4G | Text visible in 0.8 s, scrolls at 46 fps |
 | 4x slower CPU, no graphics card | Text visible in 0.3 s, scrolls at 44 fps |
-| Download before the page is ready | 371 KB |
+| Download before the page is ready | 402 KB |
 
 ## Still to check by hand
 

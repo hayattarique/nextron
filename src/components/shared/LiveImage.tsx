@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import Image, { type StaticImageData } from 'next/image';
 import { cn } from '@/lib/utils';
 
+const steamSizes = '640px';
+
 type Connection = { saveData?: boolean; effectiveType?: string };
 
 /** Motion is an extra. Slow devices, slow networks and people who prefer less motion keep the still image. */
@@ -17,9 +19,13 @@ function canPlayMotion() {
   return (deviceMemory ?? 8) > 2 && (hardwareConcurrency ?? 8) > 2;
 }
 
-/** A still image that comes to life with a short silent clip while it is on screen. */
+/**
+ * A sharp still image with light layers on top: steam and flame as a small still, replaced by a short silent clip
+ * while it is on screen. The layers are black apart from the steam, so "screen" blending leaves the image crisp.
+ */
 export function LiveImage({
   image,
+  steam,
   video,
   alt,
   sizes,
@@ -28,6 +34,7 @@ export function LiveImage({
   priority = false,
 }: {
   image: StaticImageData;
+  steam: StaticImageData;
   video: string;
   alt: string;
   sizes: string;
@@ -81,7 +88,7 @@ export function LiveImage({
   }, [playing]);
 
   return (
-    <div ref={ref} className={cn('absolute inset-0', className)}>
+    <div ref={ref} className={cn('absolute inset-0 isolate', className)}>
       <Image
         src={image}
         alt={alt}
@@ -90,8 +97,10 @@ export function LiveImage({
         placeholder="blur"
         preload={priority}
         fetchPriority={priority ? 'high' : undefined}
+        quality={90}
         className={cn('object-cover', position)}
       />
+      {!playing && <Image src={steam} alt="" fill sizes={steamSizes} className={cn('object-cover mix-blend-screen', position)} />}
       {allowed && (
         <video
           src={video}
@@ -105,7 +114,7 @@ export function LiveImage({
           onPlaying={() => setPlaying(true)}
           onError={() => setAllowed(false)}
           className={cn(
-            'absolute inset-0 size-full object-cover transition-opacity duration-700',
+            'absolute inset-0 size-full object-cover mix-blend-screen',
             position,
             playing ? 'opacity-100' : 'opacity-0',
           )}

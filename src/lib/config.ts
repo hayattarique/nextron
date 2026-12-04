@@ -4,7 +4,9 @@ export const siteConfig = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://nextronei.com',
   contact: {
     email:     process.env.NEXT_PUBLIC_CONTACT_EMAIL     ?? 'info@nextronei.com',
+    careers:   process.env.NEXT_PUBLIC_CAREERS_EMAIL     ?? 'career@nextronei.com',
     phone:     process.env.NEXT_PUBLIC_CONTACT_PHONE     ?? '+966-50-335-0038',
+    phone2:    process.env.NEXT_PUBLIC_CONTACT_PHONE_2   ?? '+966-56-467-9821',
     emergency: process.env.NEXT_PUBLIC_EMERGENCY_PHONE   ?? '+966-50-335-0038',
     whatsapp:  process.env.NEXT_PUBLIC_WHATSAPP_PHONE    ?? '+966-50-335-0038',
     address: [

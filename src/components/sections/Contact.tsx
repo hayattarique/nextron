@@ -4,7 +4,7 @@ import { Reveal } from '@/components/shared/Reveal';
 import { mapsHref, siteConfig, telHref, whatsappHref } from '@/lib/config';
 import { cn } from '@/lib/utils';
 
-const { address, email, emergency, phone, whatsapp } = siteConfig.contact;
+const { address, careers, email, emergency, phone, phone2, whatsapp } = siteConfig.contact;
 const link = 'inline-block rounded-sm py-2.5 underline-offset-4 transition-colors hover:text-brand hover:underline';
 
 export default function Contact() {
@@ -30,11 +30,14 @@ export default function Contact() {
 
           <dl className="mt-10 grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
             <Detail icon={Mail} label="Email">
-              <a href={`mailto:${email}`} className={link}>{email}</a>
+              {[email, careers].filter(Boolean).map((inbox) => (
+                <a key={inbox} href={`mailto:${inbox}`} className={cn(link, 'block w-fit')}>{inbox}</a>
+              ))}
             </Detail>
             <Detail icon={Phone} label="Phone">
-              <a href={telHref(phone)} className={link}>{phone}</a>
-              <br />
+              {[phone, phone2].filter(Boolean).map((number) => (
+                <a key={number} href={telHref(number)} className={cn(link, 'block w-fit whitespace-nowrap')}>{number}</a>
+              ))}
               {whatsapp && (
                 <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className={link}>
                   Message on WhatsApp

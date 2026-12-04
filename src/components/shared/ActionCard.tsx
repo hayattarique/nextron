@@ -2,7 +2,7 @@ import { ArrowRight, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 /** Content of the closing card in a grid: a heading, a few points and one button along the bottom. */
-export function ActionCard({ title, points }: { title: string; points: string[] }) {
+export function ActionCard({ title, points, action }: { title: string; points: string[]; action: string }) {
   return (
     <>
       <h3 className="text-xl font-semibold text-balance [font-stretch:108%]">{title}</h3>
@@ -16,7 +16,7 @@ export function ActionCard({ title, points }: { title: string; points: string[] 
       </ul>
       <Button asChild size="xl" className="mt-5 w-full">
         <a href="#contact">
-          Request a consultation <ArrowRight />
+          {action} <ArrowRight className="rtl:rotate-180" />
         </a>
       </Button>
     </>

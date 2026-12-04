@@ -1,20 +1,19 @@
 export interface Enquiry {
   name: string;
-  email: string;
+  /** Only asked for when a form service sends the message. */
+  email?: string;
   company: string;
-  phone: string;
   subject: string;
   message: string;
 }
 
-function details({ name, email, company, phone, message }: Enquiry): string[] {
+function details({ name, email, company, message }: Enquiry): string[] {
   return [
     message,
     '',
     `Name: ${name}`,
     `Company: ${company}`,
-    `Email: ${email}`,
-    ...(phone ? [`Phone: ${phone}`] : []),
+    ...(email ? [`Email: ${email}`] : []),
   ];
 }
 

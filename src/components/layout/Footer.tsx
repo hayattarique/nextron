@@ -1,9 +1,10 @@
 import { Mail, MapPin, Phone } from 'lucide-react';
+import Link from 'next/link';
 import Logo from '@/components/ui/Logo';
 import { mapsHref, siteConfig, telHref } from '@/lib/config';
-import { navLinks, services } from '@/lib/data';
+import { servicePath, type Content } from '@/content';
 
-const { address, careers, email, phone, phone2 } = siteConfig.contact;
+const { careers, email, phone, phone2 } = siteConfig.contact;
 const socials = [
   { label: 'LinkedIn', href: siteConfig.social.linkedin },
   { label: 'Facebook', href: siteConfig.social.facebook },
@@ -12,34 +13,34 @@ const contactLink = 'flex items-start gap-3 rounded-sm py-2.5 transition-colors 
 const contactIcon = 'mt-0.5 size-5 shrink-0 text-primary';
 const link = 'inline-block rounded-sm py-2.5 transition-colors hover:text-foreground';
 
-export default function Footer() {
+export default function Footer({ t }: { t: Content }) {
   return (
     <footer className="dark border-t bg-background text-muted-foreground">
-      <div className="container-page grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.2fr_0.6fr_1.2fr_1.5fr]">
-        <div>
+      <div className="container-page grid grid-cols-[2fr_3fr] gap-x-6 gap-y-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.2fr_0.6fr_1.2fr_1.5fr] lg:gap-12 lg:py-16">
+        <div className="max-sm:col-span-2">
           <Logo className="w-44" />
           <p className="mt-6 max-w-[34ch]">
-            Electrical and instrumentation services for oil and gas, petrochemical and power plants.
+            {t.footer.text}
           </p>
         </div>
 
-        <FooterColumn title="Explore">
-          {navLinks.map(({ href, label }) => (
-            <li key={href}>
-              <a href={href} className={link}>{label}</a>
-            </li>
-          ))}
-        </FooterColumn>
-
-        <FooterColumn title="Services">
-          {services.map(({ id, title }) => (
+        <FooterColumn title={t.footer.explore}>
+          {t.nav.map(({ id, label }) => (
             <li key={id}>
-              <a href="#services" className={link}>{title}</a>
+              <Link href={id === 'contact' ? '#contact' : `${t.home}#${id}`} className={link}>{label}</Link>
             </li>
           ))}
         </FooterColumn>
 
-        <FooterColumn title="Contact">
+        <FooterColumn title={t.footer.services}>
+          {t.services.items.map(({ id, title }) => (
+            <li key={id}>
+              <Link href={servicePath(t, id)} className={link}>{title}</Link>
+            </li>
+          ))}
+        </FooterColumn>
+
+        <FooterColumn title={t.footer.contact} className="max-sm:col-span-2">
           {[email, careers].filter(Boolean).map((inbox) => (
             <li key={inbox}>
               <a href={`mailto:${inbox}`} className={contactLink}>
@@ -52,7 +53,7 @@ export default function Footer() {
             <li key={number}>
               <a href={telHref(number)} className={contactLink}>
                 <Phone className={contactIcon} aria-hidden="true" />
-                {number}
+                <span dir="ltr">{number}</span>
               </a>
             </li>
           ))}
@@ -60,7 +61,7 @@ export default function Footer() {
             <a href={mapsHref} target="_blank" rel="noopener noreferrer" className={contactLink}>
               <MapPin className={contactIcon} aria-hidden="true" />
               <span>
-                {address.map((line) => (
+                {t.contact.address.map((line) => (
                   <span key={line} className="block">{line}</span>
                 ))}
               </span>
@@ -78,9 +79,9 @@ export default function Footer() {
         <div className="flex flex-col gap-2 border-t py-7 text-sm md:flex-row md:items-center md:justify-between">
         <p>© {new Date().getFullYear()} {siteConfig.name}</p>
         <p>
-          Designed and developed by{' '}
-          <a href="https://tariqhayat.com" target="_blank" rel="noopener noreferrer" className={`${link} text-foreground`}>
-            Tarique Hayat
+          {t.footer.credit}{' '}
+          <a href="https://esparksit.com" target="_blank" rel="noopener noreferrer" className={`${link} text-foreground`}>
+            ESPARKS IT
           </a>
         </p>
         </div>
@@ -89,9 +90,9 @@ export default function Footer() {
   );
 }
 
-function FooterColumn({ title, children }: { title: string; children: React.ReactNode }) {
+function FooterColumn({ title, className, children }: { title: string; className?: string; children: React.ReactNode }) {
   return (
-    <div>
+    <div className={className}>
       <h2 className="font-semibold text-foreground">{title}</h2>
       <ul className="mt-2">{children}</ul>
     </div>

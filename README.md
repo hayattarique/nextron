@@ -118,6 +118,7 @@ Each service includes expandable details, technical capabilities, and smooth ani
 | **React** | 19.3 | UI library |
 | **TypeScript** | 6.0 | Type-safe development |
 | **Tailwind CSS** | 4.3 | Utility-first styling |
+| **Motion** | 15.0 | Scroll and hover animations (formerly Framer Motion), loaded after the page |
 | **Lucide React** | Latest | Modern icon library |
 | **shadcn/ui** | Latest | Accessible buttons, forms, menu and accordion |
 
@@ -164,29 +165,20 @@ nextron/
 │   └── icon-512.png          # App icon
 ├── src/
 │   ├── app/                  # Next.js App Router
-│   │   ├── layout.tsx        # Root layout with SEO metadata
-│   │   ├── page.tsx          # Home page (main entry)
+│   │   ├── (en)/             # English pages: home and /services/...
+│   │   ├── (ar)/             # Arabic pages, under /ar
 │   │   ├── globals.css       # Global styles & Tailwind
 │   │   ├── sitemap.ts        # Dynamic sitemap generation
 │   │   └── robots.ts         # Robots configuration
 │   ├── components/
-│   │   ├── layout/           # Layout components
-│   │   │   ├── Header.tsx    # Navigation header
-│   │   │   └── Footer.tsx    # Site footer
-│   │   └── sections/         # Page sections
-│   │       ├── Hero.tsx      # Hero section with animations
-│   │       ├── About.tsx     # Company overview
-│   │       ├── Services.tsx  # Services showcase
-│   │       ├── Industries.tsx # Industries grid
-│   │       ├── WhyChoose.tsx # Differentiators
-│   │       ├── Commitment.tsx # Company values
-│   │       └── Contact.tsx   # Contact form
-│   ├── lib/                  # Utilities and data
-│   │   ├── data.ts          # All content data
-│   │   ├── utils.ts         # Helper functions
-│   │   └── config.ts        # Site configuration
-│   └── types/
-│       └── index.ts         # TypeScript type definitions
+│   │   ├── layout/           # Header, footer and the shared page shell
+│   │   ├── pages/            # Home page and service page
+│   │   ├── sections/         # Page sections
+│   │   ├── shared/           # Pieces used by several sections
+│   │   └── ui/               # Buttons, inputs and menu
+│   ├── content/              # All text: en.ts and ar.ts
+│   ├── images/               # Page images
+│   └── lib/                  # Contact details and helpers
 ├── Configuration Files
 │   ├── package.json         # Dependencies & scripts
 │   ├── tsconfig.json        # TypeScript configuration
@@ -237,21 +229,7 @@ Industrial Orange:#f97316  /* Alternative accent */
 
 ### Update Content
 
-All content is centralized in `src/lib/data.ts`:
-
-```typescript
-// Edit services
-export const services: Service[] = [...]
-
-// Edit industries
-export const industries: Industry[] = [...]
-
-// Edit why choose items
-export const whyChooseItems: WhyChooseItem[] = [...]
-
-// Edit commitments
-export const commitments: Commitment[] = [...]
-```
+All text lives in `src/content`: English in `en.ts`, Arabic in `ar.ts`. Change both when the meaning changes.
 
 ### Update Styling
 
@@ -269,10 +247,7 @@ colors: {
 
 ### Update Contact Info
 
-Edit these files:
-- `src/components/layout/Footer.tsx` - Footer contact details
-- `src/components/sections/Contact.tsx` - Contact form section
-- `.env.local` - Environment variables
+Edit `src/lib/config.ts`.
 
 ---
 

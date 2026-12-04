@@ -98,10 +98,10 @@ Presented with premium animations and detailed explanations.
 ## 💻 Technical Architecture
 
 ### **Technology Stack**
-- **Framework**: Next.js 14 (latest stable, App Router)
+- **Framework**: Next.js 16 (latest stable, App Router)
 - **Language**: TypeScript 5.3+
-- **Styling**: Tailwind CSS 3.4 with custom industrial theme
-- **Animations**: Framer Motion 11 (premium, smooth)
+- **Styling**: Tailwind CSS 4 with custom industrial theme
+- **Animations**: Motion 14 (premium, smooth)
 - **Icons**: Lucide React (modern, clean)
 - **Performance**: Optimized for Lighthouse 90+
 
@@ -230,10 +230,10 @@ nextron/
 ├── Configuration Files
 │   ├── package.json         # Dependencies
 │   ├── tsconfig.json        # TypeScript config
-│   ├── tailwind.config.ts   # Tailwind theme
+│   ├── src/app/globals.css  # Tailwind theme
 │   ├── next.config.js       # Next.js config
 │   ├── postcss.config.js    # PostCSS config
-│   └── .eslintrc.json       # ESLint rules
+│   └── eslint.config.mjs      # ESLint rules
 ├── Documentation
 │   ├── README.md            # Project overview
 │   ├── QUICKSTART.md        # Quick start guide
@@ -276,7 +276,7 @@ All content is centralized in `src/lib/data.ts`:
 - Navigation links
 
 ### **Styling Updates**
-Edit `tailwind.config.ts` for:
+Edit `src/app/globals.css` for:
 - Color palette changes
 - Typography adjustments
 - Animation timing
@@ -449,7 +449,7 @@ See [DEPLOYMENT.md](DEPLOYMENT.md) for detailed instructions.
 
 ### **Common Updates**
 - Content changes: Edit `src/lib/data.ts`
-- Styling changes: Edit `tailwind.config.ts`
+- Styling changes: Edit `src/app/globals.css`
 - New sections: Add to `src/components/sections/`
 - Contact form: Update `Contact.tsx`
 
@@ -485,7 +485,7 @@ The Nextron Electrical & Instrumentation website is complete and ready for deplo
 ---
 
 **Built with enterprise-grade standards by a senior web architect**
-**Technology**: Next.js 14 + TypeScript + Tailwind CSS + Framer Motion
+**Technology**: Next.js 16 + TypeScript + Tailwind CSS + Motion
 **Completion Date**: February 2026
 **Version**: 1.0.0
 

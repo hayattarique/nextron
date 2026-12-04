@@ -1,165 +1,73 @@
-'use client';
-
-import { motion } from 'framer-motion';
-import { useInView } from 'framer-motion';
-import { useRef } from 'react';
-import { Droplet, Factory, Zap, Beaker, FlaskConical, LucideIcon } from 'lucide-react';
+import Image, { type StaticImageData } from 'next/image';
+import { ActionCard } from '@/components/shared/ActionCard';
+import { LiveImage } from '@/components/shared/LiveImage';
+import { Reveal } from '@/components/shared/Reveal';
+import site from '@/images/hero-plant.webp';
+import fertilizer from '@/images/plant-fertilizer.webp';
+import oilGas from '@/images/plant-oilgas.webp';
+import petrochemical from '@/images/plant-petrochemical.webp';
+import power from '@/images/plant-power.webp';
+import refinery from '@/images/plant-refinery.webp';
 import { industries } from '@/lib/data';
-import { easings, durations, staggers, distances } from '@/lib/motion';
 
-const INDUSTRY_ICONS: Record<string, LucideIcon> = {
-  Droplet, Factory, Zap, Beaker, FlaskConical,
+const media: Record<string, { image: StaticImageData; video: string; alt: string }> = {
+  'oil-gas-processing': { image: oilGas, video: '/media/plant-oilgas.mp4', alt: 'Gas processing plant at dusk with a lit flare' },
+  petrochemical: { image: petrochemical, video: '/media/plant-petrochemical.mp4', alt: 'Spherical storage tanks at dusk' },
+  'power-generation': { image: power, video: '/media/plant-power.mp4', alt: 'Combined cycle power units with steam rising' },
+  refineries: { image: refinery, video: '/media/plant-refinery.mp4', alt: 'Refinery columns lit at dusk' },
+  'fertilizer-chemical': { image: fertilizer, video: '/media/plant-fertilizer.mp4', alt: 'Fertilizer tower and silos at dusk' },
 };
 
-function getIndustryIcon(name: string): LucideIcon {
-  return INDUSTRY_ICONS[name] ?? Factory;
-}
+const sizes = '(min-width: 80rem) 400px, (min-width: 64rem) 32vw, (min-width: 40rem) 48vw, 92vw';
+const card = 'relative isolate flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-xl p-6';
 
 export default function Industries() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-100px' });
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: staggers.tight,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, scale: 0.9 },
-    visible: {
-      opacity: 1,
-      scale: 1,
-      transition: { 
-        duration: durations.normal,
-        ease: easings.enter,
-      },
-    },
-  };
-
   return (
-    <section id="industries" className="section-padding bg-industrial-navy relative overflow-hidden">
-      {/* Background Pattern */}
-      <div className="absolute inset-0 opacity-5">
-        <div className="industrial-grid-bg w-full h-full" />
-      </div>
+    <section id="industries" className="section-space">
+      <div className="container-page">
+        <Reveal className="grid gap-6 lg:grid-cols-[1.15fr_1fr] lg:gap-20">
+          <h2 className="display-2">Built for plants that can&apos;t afford to stop</h2>
+          <p className="lead">
+            Every sector has its own risks and rules. We work to API, IEC, NEC and ISA standards, and to your own
+            specifications.
+          </p>
+        </Reveal>
 
-      <div className="section-container relative z-10">
-        <motion.div
-          ref={ref}
-          variants={containerVariants}
-          initial="hidden"
-          animate={isInView ? 'visible' : 'hidden'}
-          className="space-y-16"
-        >
-          {/* Section Header */}
-          <motion.div variants={itemVariants} className="text-center max-w-3xl mx-auto space-y-4">
-            <span className="text-industrial-blue font-semibold text-sm uppercase tracking-wider">
-              Industries We Serve
-            </span>
-            <h2 className="heading-2 text-white">
-              Trusted in Critical Industrial Environments
-            </h2>
-            <p className="body-large">
-              Specialized expertise in high-consequence sectors where safety,
-              precision, and reliability are essential to operational success.
-            </p>
-          </motion.div>
-
-          {/* Industries Grid */}
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {industries.map((industry) => {
-              const Icon = getIndustryIcon(industry.icon);
-
-              return (
-                <motion.div
-                  key={industry.id}
-                  variants={itemVariants}
-                  whileHover={{ 
-                    y: -8,
-                    transition: { duration: durations.fast, ease: easings.mechanical },
-                  }}
-                  className="group cursor-pointer"
-                >
-                  <motion.div 
-                    className="card-industrial h-full relative overflow-hidden"
-                    whileHover={{
-                      borderColor: 'rgba(37, 99, 235, 0.5)',
-                      boxShadow: '0 10px 40px rgba(37, 99, 235, 0.15)',
-                      transition: { duration: durations.fast },
-                    }}
-                  >
-                    {/* Hover Gradient Background */}
-                    <div className="absolute inset-0 bg-gradient-to-br from-industrial-blue/0 to-industrial-blue/0 group-hover:from-industrial-blue/5 group-hover:to-blue-600/5 transition-all duration-500" />
-
-                    <div className="relative z-10">
-                      {/* Icon */}
-                      <motion.div 
-                        className="w-16 h-16 bg-industrial-blue/10 rounded-xl flex items-center justify-center mb-6"
-                        whileHover={{ 
-                          scale: 1.15,
-                          backgroundColor: 'rgba(37, 99, 235, 0.2)',
-                          rotate: [0, -3, 3, 0],
-                          transition: { duration: durations.fast, ease: easings.mechanical },
-                        }}
-                      >
-                        <Icon className="text-industrial-blue" size={32} />
-                      </motion.div>
-
-                      {/* Content */}
-                      <h3 className="text-xl font-bold text-white mb-3 group-hover:text-industrial-blue transition-colors duration-300">
-                        {industry.name}
-                      </h3>
-                      <p className="text-gray-400 text-sm leading-relaxed">
-                        {industry.description}
-                      </p>
-
-                      {/* Decorative Line */}
-                      <motion.div
-                        className="h-1 bg-gradient-to-r from-industrial-blue to-blue-600 rounded-full mt-6"
-                        initial={{ width: 0 }}
-                        whileInView={{ width: '40%' }}
-                        viewport={{ once: true }}
-                        transition={{ duration: durations.slow, delay: 0.2, ease: easings.mechanical }}
-                      />
-                    </div>
-                  </motion.div>
-                </motion.div>
-              );
-            })}
-          </div>
-
-          {/* Bottom Text */}
-          <motion.div
-            variants={itemVariants}
-            className="max-w-4xl mx-auto"
-          >
-            <div className="card-industrial">
-              <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-                <div className="flex-1">
-                  <h3 className="text-xl font-bold text-white mb-2">
-                    Industry-Specific Expertise
-                  </h3>
-                  <p className="text-gray-400">
-                    We understand the unique challenges, regulations, and
-                    operational requirements of each sector we serve. Our
-                    solutions are engineered to meet industry-specific standards
-                    including API, IEC, NEC, ISA, and client specifications.
-                  </p>
-                </div>
-                <div className="flex-shrink-0">
-                  <button className="btn-secondary whitespace-nowrap">
-                    View Case Studies
-                  </button>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        </motion.div>
+        <ul className="mt-12 grid gap-4 sm:grid-cols-2 md:mt-16 lg:grid-cols-3 lg:gap-5">
+          {industries.map(({ id, name, description }) => (
+            <li key={id} className={`dark text-foreground ${card}`}>
+              <LiveImage
+                {...media[id]}
+                sizes={sizes}
+                className="-z-10"
+              />
+              <div className="absolute inset-x-0 bottom-0 -z-10 h-3/5 bg-linear-to-t from-background via-background/80 to-transparent" />
+              <h3 className="text-xl font-semibold [font-stretch:108%]">{name}</h3>
+              <p className="mt-2 min-h-[2lh] text-foreground/85 sm:min-h-[3lh] xl:min-h-[2lh]">{description}</p>
+            </li>
+          ))}
+          <li className={`dark text-foreground ${card}`}>
+            <Image
+              src={site}
+              alt=""
+              fill
+              sizes="(min-width: 40rem) 800px, 150vw"
+              placeholder="blur"
+              className="-z-10 object-cover object-[22%_50%]"
+            />
+            <div className="absolute inset-0 -z-10 bg-linear-to-t from-background via-background/85 via-55% to-background/20" />
+            <ActionCard
+              title="Running a different kind of plant?"
+              points={[
+                'Shutdown and project crews',
+                'Calibration and loop checks',
+                'Installation and testing',
+                'Maintenance and repairs',
+                '24/7 emergency response',
+              ]}
+            />
+          </li>
+        </ul>
       </div>
     </section>
   );

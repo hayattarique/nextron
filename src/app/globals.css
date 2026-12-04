@@ -1,95 +1,212 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *, .dark));
+
+/*
+ * Colours come from the logo: silver, deep blue and the orange signal spark.
+ * Light is the default. Any element with className="dark" switches its subtree.
+ */
+:root {
+  --radius: 0.5rem;
+  --background: #f3f5f8;
+  --foreground: #0b1628;
+  --card: #ffffff;
+  --card-foreground: #0b1628;
+  --popover: #ffffff;
+  --popover-foreground: #0b1628;
+  --primary: #ffa21f;
+  --primary-foreground: #0b1628;
+  --secondary: #e4e9f0;
+  --secondary-foreground: #0b1628;
+  --muted: #e9edf3;
+  --muted-foreground: #4a5a72;
+  --accent: #e4e9f0;
+  --accent-foreground: #0b1628;
+  --destructive: #c62828;
+  --border: #d3dbe6;
+  --input: #8494ab;
+  --ring: #1550c8;
+  --brand: #1550c8;
+}
+
+.dark {
+  --background: #081121;
+  --foreground: #edf2f9;
+  --card: #0d1a30;
+  --card-foreground: #edf2f9;
+  --popover: #12213b;
+  --popover-foreground: #edf2f9;
+  --secondary: #16263f;
+  --secondary-foreground: #edf2f9;
+  --muted: #12213b;
+  --muted-foreground: #a3b4cc;
+  --accent: #1b2d4b;
+  --accent-foreground: #edf2f9;
+  --destructive: #ff8a80;
+  --border: #22344f;
+  --input: #5b7293;
+  --ring: #7ab0ff;
+  --brand: #7ab0ff;
+}
+
+@theme inline {
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-brand: var(--brand);
+  --animate-accordion-down: accordion-down 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-accordion-up: accordion-up 0.22s ease-out;
+}
 
 @layer base {
-  :root {
-    --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-  }
-  
-  body {
-    @apply bg-industrial-dark text-gray-100 antialiased;
+  * {
+    @apply border-border outline-ring/50;
   }
 
   html {
     scroll-behavior: smooth;
-  }
-}
-
-@layer components {
-  .section-container {
-    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+    scroll-padding-top: 5rem;
+    background: #081121;
   }
 
-  .section-padding {
-    @apply py-16 md:py-24 lg:py-32;
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
   }
 
-  .heading-1 {
-    @apply text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight;
-  }
-
-  .heading-2 {
-    @apply text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight;
-  }
-
-  .heading-3 {
-    @apply text-2xl md:text-3xl font-bold tracking-tight;
-  }
-
-  .body-large {
-    @apply text-lg md:text-xl text-gray-300;
-  }
-
-  .btn-primary {
-    @apply px-6 py-3 bg-industrial-blue hover:bg-blue-600 text-white font-semibold rounded-lg transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-500/20;
-  }
-
-  .btn-secondary {
-    @apply px-6 py-3 border-2 border-industrial-blue text-industrial-blue hover:bg-industrial-blue hover:text-white font-semibold rounded-lg transition-all duration-300;
-  }
-
-  .card-industrial {
-    @apply bg-industrial-slate/50 backdrop-blur-sm border border-industrial-steel/30 rounded-xl p-6 transition-all duration-300 hover:border-industrial-blue/50 hover:shadow-lg hover:shadow-blue-500/10;
-  }
-
-  .gradient-text {
-    @apply bg-gradient-to-r from-industrial-blue to-blue-400 bg-clip-text text-transparent;
-  }
-
-  .industrial-grid-bg {
-    background-image: 
-      linear-gradient(to right, rgba(30, 41, 59, 0.3) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(30, 41, 59, 0.3) 1px, transparent 1px);
-    background-size: 40px 40px;
-  }
-}
-
-@layer utilities {
-  .text-balance {
+  h1,
+  h2,
+  h3 {
     text-wrap: balance;
   }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
 }
 
-/* Particle float — compositor-thread animation for ParticleField */
-@keyframes particleFloat {
-  0%, 100% { transform: translateY(0); opacity: 0.2; }
-  50%       { transform: translateY(-24px); opacity: 0.5; }
+@utility container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 80rem;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2.5rem;
+  }
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
+@utility section-space {
+  padding-block: clamp(4.5rem, 9vw, 8rem);
 }
 
-::-webkit-scrollbar-track {
-  @apply bg-industrial-navy;
+/* Headings use the wide cut of Archivo, echoing the wordmark in the logo. */
+@utility display-1 {
+  font-size: clamp(2.375rem, 4.5vw, 4.25rem);
+  font-stretch: 116%;
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
 }
 
-::-webkit-scrollbar-thumb {
-  @apply bg-industrial-steel rounded-full;
+@utility display-2 {
+  font-size: clamp(1.875rem, 3.8vw, 3.125rem);
+  font-stretch: 112%;
+  font-weight: 650;
+  line-height: 1.08;
+  letter-spacing: -0.022em;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  @apply bg-industrial-blue;
+@utility lead {
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+  line-height: 1.6;
+  color: var(--muted-foreground);
+}
+
+/* Scroll effects run in CSS, off the main thread. Browsers without support show the finished state. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+
+    .signal-line {
+      animation: signal-line linear both;
+      animation-timeline: view();
+      animation-range: entry 100% cover 45%;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    transform: translateY(2rem);
+  }
+}
+
+@keyframes signal-line {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* The gauge needle holds pressure with a slight, lifelike tremor. */
+.gauge-needle {
+  transform: rotate(-66deg);
+  animation: gauge-hold 5s ease-in-out infinite;
+}
+
+@keyframes gauge-hold {
+  22% {
+    transform: rotate(-60deg);
+  }
+  48% {
+    transform: rotate(-68deg);
+  }
+  63% {
+    transform: rotate(-64deg);
+  }
+  80% {
+    transform: rotate(-70deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

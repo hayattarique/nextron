@@ -14,10 +14,10 @@
 - [x] Contact section — form + company info
 
 ### Technical Setup
-- [x] Next.js 14 app router
+- [x] Next.js 16 app router
 - [x] TypeScript configured
 - [x] Tailwind CSS with custom industrial theme
-- [x] Framer Motion animations
+- [x] Motion animations
 - [x] Custom scrollbar styling
 - [x] Responsive / mobile-first layout
 - [x] Production build passing (`npm run build`)

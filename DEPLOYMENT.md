@@ -59,7 +59,7 @@ npm start
 ```nginx
 server {
     listen 80;
-    server_name nextron-ei.com;
+    server_name nextronei.com;
 
     location / {
         proxy_pass http://localhost:3000;
@@ -76,11 +76,11 @@ server {
 
 1. Create `Dockerfile`:
 ```dockerfile
-FROM node:18-alpine
+FROM node:26-alpine
 
 WORKDIR /app
 COPY package*.json ./
-RUN npm ci --only=production
+RUN npm ci
 COPY . .
 RUN npm run build
 

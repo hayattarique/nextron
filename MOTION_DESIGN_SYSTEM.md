@@ -1,3 +1,5 @@
+> **Outdated:** this describes the animation system used before the December 2026 redesign. Animations are now plain CSS in `src/app/globals.css`, plus short clips in `src/components/shared/LiveImage.tsx`.
+
 # Enterprise Motion Design System
 
 ## Overview

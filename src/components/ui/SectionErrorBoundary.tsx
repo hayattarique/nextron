@@ -27,7 +27,7 @@ export class SectionErrorBoundary extends Component<Props, State> {
     if (this.state.hasError) {
       return (
         this.props.fallback ?? (
-          <div className="section-padding text-center text-gray-400">
+          <div className="section-space text-center text-muted-foreground">
             This section is temporarily unavailable.
           </div>
         )

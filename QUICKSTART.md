@@ -10,11 +10,11 @@ npm install
 ```
 
 This will install:
-- Next.js 14
-- React 18
+- Next.js 16
+- React 19
 - TypeScript
 - Tailwind CSS
-- Framer Motion
+- Motion
 - Lucide React (icons)
 
 ### Step 2: Run Development Server
@@ -46,7 +46,7 @@ The website includes all these sections:
 ### ✨ Premium Features
 
 - **Industrial Design Theme**: Dark, professional, engineering-focused aesthetic
-- **Smooth Animations**: Framer Motion scroll reveals and interactions
+- **Smooth Animations**: Motion scroll reveals and interactions
 - **SEO Optimized**: Complete meta tags, sitemap, robots.txt
 - **Fully Responsive**: Mobile-first design, works on all devices
 - **Type-Safe**: Full TypeScript implementation
@@ -77,7 +77,7 @@ Edit `src/lib/data.ts` to update:
 
 ### Customize Styling
 
-Edit `tailwind.config.ts` to modify:
+Edit `src/app/globals.css` to modify:
 - Color palette
 - Typography
 - Animations
@@ -122,7 +122,7 @@ npm run lint     # Run ESLint
 | `src/app/layout.tsx` | Root layout with metadata |
 | `src/lib/data.ts` | All content and data |
 | `src/app/globals.css` | Global styles and utilities |
-| `tailwind.config.ts` | Design system configuration |
+| `src/app/globals.css` | Design system configuration |
 
 ## Need Help?
 
@@ -132,10 +132,10 @@ npm run lint     # Run ESLint
 
 ## Features Checklist
 
-- ✅ Next.js 14 with App Router
+- ✅ Next.js 16 with App Router
 - ✅ TypeScript for type safety
 - ✅ Tailwind CSS with custom industrial theme
-- ✅ Framer Motion animations
+- ✅ Motion animations
 - ✅ Fully responsive design
 - ✅ SEO optimized (meta tags, sitemap, robots)
 - ✅ Accessible (WCAG considerations)

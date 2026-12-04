@@ -1,36 +1,16 @@
-'use client';
-
 import Image from 'next/image';
-import logoImage from '@/logo/logo.png';
+import logo from '@/logo/nextron-logo.png';
+import { cn } from '@/lib/utils';
 
-interface LogoProps {
-  className?: string;
-  variant?: 'full' | 'icon';
-  size?: 'sm' | 'md' | 'lg';
-  /** Set true only for above-the-fold logos (e.g. header). Wastes preload budget in footer. */
-  priority?: boolean;
-}
-
-const logoWidths = {
-  sm: 130,
-  md: 170,
-  lg: 240,
-};
-
-export default function Logo({ className = '', size = 'md', priority = false }: LogoProps) {
-  const w = logoWidths[size];
-
+/** The logo is drawn for dark surfaces. */
+export default function Logo({ className, preload = false }: { className?: string; preload?: boolean }) {
   return (
-    <div className={`inline-flex items-center flex-shrink-0 ${className}`}>
-      <Image
-        src={logoImage}
-        alt="NEXTRON - Electrical & Instrumentation"
-        width={logoImage.width}
-        height={logoImage.height}
-        sizes={`(max-width: 768px) ${logoWidths.sm}px, ${w}px`}
-        priority={priority}
-        style={{ width: w, height: 'auto' }}
-      />
-    </div>
+    <Image
+      src={logo}
+      alt="Nextron Electrical & Instrumentation"
+      sizes="200px"
+      preload={preload}
+      className={cn('h-auto w-28', className)}
+    />
   );
 }

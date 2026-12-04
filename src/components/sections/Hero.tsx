@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { LiveImage } from '@/components/shared/LiveImage';
 import { Button } from '@/components/ui/button';
+import steam from '@/images/hero-plant-steam.webp';
 import plant from '@/images/hero-plant.webp';
 
 const stats = [
@@ -18,9 +19,10 @@ export default function Hero() {
       <div className="absolute inset-x-0 top-0 -z-10 h-[118vw] md:h-[86vw] lg:h-full">
         <LiveImage
           image={plant}
+          steam={steam}
           video="/media/hero-plant.mp4"
           alt="Process plant at dusk with steam rising and a lit flare"
-          sizes="(min-width: 64rem) 100vw, 130vw"
+          sizes="(min-width: 64rem) max(100vw, 160vh), 160vw"
           position="object-[84%_50%] lg:object-[100%_50%]"
           priority
         />

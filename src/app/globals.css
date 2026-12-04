@@ -176,6 +176,48 @@
   }
 }
 
+/* Logo: a pulse runs along the signal line, then a shine crosses the letters. At rest, both are out of sight. */
+.logo-pulse {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 0.16 2;
+  stroke-dashoffset: 0.2;
+  opacity: 0;
+  animation: logo-pulse 6s 1s linear infinite;
+}
+
+.logo-shine {
+  transform: translateX(0);
+  animation: logo-shine 6s 1s ease-in-out infinite;
+}
+
+@keyframes logo-pulse {
+  0% {
+    stroke-dashoffset: 0.2;
+    opacity: 1;
+  }
+  20% {
+    stroke-dashoffset: -1;
+    opacity: 1;
+  }
+  20.1%,
+  100% {
+    stroke-dashoffset: -1;
+    opacity: 0;
+  }
+}
+
+@keyframes logo-shine {
+  0%,
+  12% {
+    transform: translateX(0);
+  }
+  34%,
+  100% {
+    transform: translateX(560px);
+  }
+}
+
 /* The gauge needle holds pressure with a slight, lifelike tremor. */
 .gauge-needle {
   transform: rotate(-66deg);

@@ -3,19 +3,24 @@ import { ActionCard } from '@/components/shared/ActionCard';
 import { LiveImage } from '@/components/shared/LiveImage';
 import { Reveal } from '@/components/shared/Reveal';
 import site from '@/images/hero-plant.webp';
+import fertilizerSteam from '@/images/plant-fertilizer-steam.webp';
 import fertilizer from '@/images/plant-fertilizer.webp';
+import oilGasSteam from '@/images/plant-oilgas-steam.webp';
 import oilGas from '@/images/plant-oilgas.webp';
+import petrochemicalSteam from '@/images/plant-petrochemical-steam.webp';
 import petrochemical from '@/images/plant-petrochemical.webp';
+import powerSteam from '@/images/plant-power-steam.webp';
 import power from '@/images/plant-power.webp';
+import refinerySteam from '@/images/plant-refinery-steam.webp';
 import refinery from '@/images/plant-refinery.webp';
 import { industries } from '@/lib/data';
 
-const media: Record<string, { image: StaticImageData; video: string; alt: string }> = {
-  'oil-gas-processing': { image: oilGas, video: '/media/plant-oilgas.mp4', alt: 'Gas processing plant at dusk with a lit flare' },
-  petrochemical: { image: petrochemical, video: '/media/plant-petrochemical.mp4', alt: 'Spherical storage tanks at dusk' },
-  'power-generation': { image: power, video: '/media/plant-power.mp4', alt: 'Combined cycle power units with steam rising' },
-  refineries: { image: refinery, video: '/media/plant-refinery.mp4', alt: 'Refinery columns lit at dusk' },
-  'fertilizer-chemical': { image: fertilizer, video: '/media/plant-fertilizer.mp4', alt: 'Fertilizer tower and silos at dusk' },
+const media: Record<string, { image: StaticImageData; steam: StaticImageData; video: string; alt: string }> = {
+  'oil-gas-processing': { image: oilGas, steam: oilGasSteam, video: '/media/plant-oilgas.mp4', alt: 'Gas processing plant at dusk with a lit flare' },
+  petrochemical: { image: petrochemical, steam: petrochemicalSteam, video: '/media/plant-petrochemical.mp4', alt: 'Spherical storage tanks at dusk' },
+  'power-generation': { image: power, steam: powerSteam, video: '/media/plant-power.mp4', alt: 'Combined cycle power units with steam rising' },
+  refineries: { image: refinery, steam: refinerySteam, video: '/media/plant-refinery.mp4', alt: 'Refinery columns lit at dusk' },
+  'fertilizer-chemical': { image: fertilizer, steam: fertilizerSteam, video: '/media/plant-fertilizer.mp4', alt: 'Fertilizer tower and silos at dusk' },
 };
 
 const sizes = '(min-width: 80rem) 400px, (min-width: 64rem) 32vw, (min-width: 40rem) 48vw, 92vw';

@@ -3,7 +3,7 @@ import Logo from '@/components/ui/Logo';
 import { mapsHref, siteConfig, telHref } from '@/lib/config';
 import { navLinks, services } from '@/lib/data';
 
-const { address, email, phone } = siteConfig.contact;
+const { address, careers, email, phone, phone2 } = siteConfig.contact;
 const socials = [
   { label: 'LinkedIn', href: siteConfig.social.linkedin },
   { label: 'Facebook', href: siteConfig.social.facebook },
@@ -40,18 +40,22 @@ export default function Footer() {
         </FooterColumn>
 
         <FooterColumn title="Contact">
-          <li>
-            <a href={`mailto:${email}`} className={contactLink}>
-              <Mail className={contactIcon} aria-hidden="true" />
-              {email}
-            </a>
-          </li>
-          <li>
-            <a href={telHref(phone)} className={contactLink}>
-              <Phone className={contactIcon} aria-hidden="true" />
-              {phone}
-            </a>
-          </li>
+          {[email, careers].filter(Boolean).map((inbox) => (
+            <li key={inbox}>
+              <a href={`mailto:${inbox}`} className={contactLink}>
+                <Mail className={contactIcon} aria-hidden="true" />
+                {inbox}
+              </a>
+            </li>
+          ))}
+          {[phone, phone2].filter(Boolean).map((number) => (
+            <li key={number}>
+              <a href={telHref(number)} className={contactLink}>
+                <Phone className={contactIcon} aria-hidden="true" />
+                {number}
+              </a>
+            </li>
+          ))}
           <li>
             <a href={mapsHref} target="_blank" rel="noopener noreferrer" className={contactLink}>
               <MapPin className={contactIcon} aria-hidden="true" />

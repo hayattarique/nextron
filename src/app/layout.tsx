@@ -37,7 +37,7 @@ const structuredData = {
   url: siteConfig.url,
   image: `${siteConfig.url}/opengraph-image`,
   email: siteConfig.contact.email,
-  telephone: siteConfig.contact.phone,
+  telephone: [siteConfig.contact.phone, siteConfig.contact.phone2].filter(Boolean),
   address: {
     '@type': 'PostalAddress',
     streetAddress: '7646 Ibn Nasr Street, Al Hawra District',

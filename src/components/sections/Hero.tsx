@@ -27,6 +27,9 @@ export default function Hero({ t: { hero, ui } }: { t: Content }) {
 
       <div className="container-page flex flex-1 flex-col justify-end pt-[84vw] pb-10 md:pt-[62vw] lg:justify-center lg:pt-32 lg:pb-14">
         <h1 className="display-1">
+          <span className="mb-4 block text-sm leading-snug font-semibold tracking-normal text-foreground/80 [font-stretch:100%] md:text-base">
+            {hero.kicker}
+          </span>{' '}
           {hero.title} <span className="block text-primary">{hero.accent}</span>
         </h1>
         <p className="lead mt-5 max-w-[34rem] text-foreground/85! lg:mt-7 lg:max-w-[25rem] xl:max-w-[29rem]">

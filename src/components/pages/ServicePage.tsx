@@ -38,6 +38,11 @@ export function ServicePage({ t, id }: { t: Content; id: string }) {
         url: url(servicePath(t, id)),
         image: url(src.src),
         provider: { '@id': businessId },
+        areaServed: [
+          { '@type': 'City', name: 'Yanbu' },
+          { '@type': 'Country', name: 'Saudi Arabia' },
+        ],
+        availableLanguage: ['en', 'ar'],
       },
       {
         '@type': 'BreadcrumbList',

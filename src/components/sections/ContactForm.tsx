@@ -25,6 +25,8 @@ export function ContactForm({ t, dir }: FormProps) {
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = Object.fromEntries(new FormData(event.currentTarget)) as unknown as Enquiry;
+    // Nextron reads enquiries in English, so it needs to know when to reply in Arabic.
+    if (dir === 'rtl') data.language = 'Arabic';
     const button = (event.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
 
     if (!data.subject) return setError(t.errorSubject);

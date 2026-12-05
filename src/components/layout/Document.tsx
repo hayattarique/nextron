@@ -10,6 +10,13 @@ export const metadata: Metadata = {
   // Lets Google show large image previews and full descriptions.
   robots: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 },
   formatDetection: { email: false, address: false, telephone: false },
+  // Proves ownership in Google Search Console and Bing Webmaster Tools. Set in .env; nothing is added until then.
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ? { 'msvalidate.01': process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } : undefined,
+  },
+  // Where the business is: Yanbu, Al Madinah Province, Saudi Arabia. Read by Bing and some regional directories.
+  other: { 'geo.region': 'SA-03', 'geo.placename': 'Yanbu' },
 };
 
 export const viewport: Viewport = {
@@ -22,12 +29,19 @@ export function Document({ t, fontClass, children }: { t: Content; fontClass: st
   const structuredData = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'WebSite', name: 'Nextron', alternateName: siteConfig.name, url: `${siteConfig.url}/`, publisher: { '@id': businessId } },
+      {
+        '@type': 'WebSite',
+        name: 'Nextron',
+        alternateName: [siteConfig.name, 'نكسترون'],
+        url: `${siteConfig.url}/`,
+        inLanguage: ['en', 'ar'],
+        publisher: { '@id': businessId },
+      },
       {
         '@type': 'LocalBusiness',
         '@id': businessId,
         name: siteConfig.name,
-        alternateName: 'Nextron',
+        alternateName: ['Nextron', 'Nextron E&I', 'نكسترون للكهرباء والأجهزة الدقيقة'],
         description: t.meta.description,
         url: `${siteConfig.url}/`,
         logo: `${siteConfig.url}/icon-512.png`,
@@ -38,8 +52,15 @@ export function Document({ t, fontClass, children }: { t: Content; fontClass: st
           '@type': 'PostalAddress',
           streetAddress: '7646 Ibn Nasr Street, Al Hawra District',
           addressLocality: 'Yanbu',
+          addressRegion: 'Al Madinah Province',
           addressCountry: 'SA',
         },
+        areaServed: [
+          { '@type': 'City', name: 'Yanbu' },
+          { '@type': 'Country', name: 'Saudi Arabia' },
+        ],
+        knowsLanguage: ['en', 'ar'],
+        currenciesAccepted: 'SAR',
         hasMap: mapsHref,
         openingHours: 'Su-Th 08:00-20:00',
         contactPoint: [

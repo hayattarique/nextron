@@ -6,7 +6,7 @@ export const en = {
   /** Where this language's home page lives. */
   home: '/',
   meta: {
-    title: 'Electrical & Instrumentation Services in Yanbu | Nextron',
+    title: 'Electrical & Instrumentation Services in Yanbu, KSA | Nextron',
     description:
       'E&I technicians, calibration, loop checking and maintenance for oil and gas, petrochemical and power plants. Based in Yanbu, Saudi Arabia. 24/7 support.',
   },
@@ -29,6 +29,8 @@ export const en = {
     homeLink: 'Nextron home',
   },
   hero: {
+    /** Shown above the headline, and part of it: tells search engines what the business is and where. */
+    kicker: 'Electrical & instrumentation contractor in Yanbu, Saudi Arabia',
     title: 'Skilled technicians.',
     accent: 'Fast response.',
     text: 'Trained electrical and instrumentation crews for oil and gas, petrochemical and power plants, on site for normal operation, shutdowns and projects.',
@@ -66,7 +68,7 @@ export const en = {
         /** What people see in Google results. Nextron's name is added after the title. */
         search: {
           title: 'Instrument Technician Manpower Supply in Yanbu',
-          text: 'Instrument technicians and E&I supervisors in Yanbu for plant maintenance, shutdowns, projects and commissioning. Trained in permits, lockout and hazardous areas.',
+          text: 'Instrument technicians and E&I supervisors in Yanbu, Saudi Arabia, for maintenance, shutdowns, projects and commissioning, trained for hazardous areas.',
         },
         title: 'Manpower Supply',
         description:
@@ -94,7 +96,7 @@ export const en = {
         id: 'calibration-services',
         search: {
           title: 'Instrument Calibration Services in Yanbu',
-          text: 'Calibration of pressure, flow, level and temperature transmitters and control valves in Yanbu, on your bench or on site, with as-found and as-left reports.',
+          text: 'Calibration of pressure, flow, level and temperature transmitters and control valves in Yanbu, Saudi Arabia, on site or in our workshop, with full reports.',
         },
         title: 'Calibration Services',
         description: 'Certified calibration and testing of field instruments, for accurate process control.',
@@ -175,7 +177,7 @@ export const en = {
         id: 'electrical-manpower',
         search: {
           title: 'Electrical Manpower Supply in Yanbu',
-          text: 'Electrical technicians and supervisors in Yanbu for maintenance, shutdowns, new installations and urgent faults. Trained in lockout and hazardous area work.',
+          text: 'Electrical technicians and supervisors in Yanbu, Saudi Arabia, for maintenance, shutdowns, installations and urgent faults, trained for hazardous areas.',
         },
         title: 'Electrical Manpower Supply',
         description: 'Electrical technicians and supervisors trained in safety and hazardous area work.',

@@ -1,9 +1,9 @@
-import Image from 'next/image';
-import logo from '@/logo/nextron-logo.png';
+import Logo from '@/components/ui/Logo';
 
 /**
  * Runs in the page before anything is painted. The intro plays on a new visit or a refresh, not when moving between
  * pages or languages. It waits for the logo, but never for more than 1.5 seconds, and a click skips it.
+ * The logo says how to go on (LogoPowerUp.tsx): 'power' when it can power on, 'still' when it shows as it is.
  */
 function playIntro() {
   const root = document.documentElement;
@@ -16,29 +16,31 @@ function playIntro() {
   const limit = setTimeout(end, 1500);
   root.setAttribute('data-intro', 'wait');
   document.querySelector('.intro')!.addEventListener('click', end);
-  document.addEventListener('DOMContentLoaded', () => {
-    document.querySelector<HTMLImageElement>('.intro img')!.decode().then(() => {
-      if (!root.hasAttribute('data-intro')) return;
+  document.addEventListener(
+    'nx-logo',
+    (event) => {
+      if (root.getAttribute('data-intro') !== 'wait') return;
       clearTimeout(limit);
-      root.setAttribute('data-intro', 'play');
+      const power = (event as CustomEvent).detail === 'power';
+      root.setAttribute('data-intro', power ? 'power' : 'play');
       setTimeout(end, 2900);
-    }, end);
-  });
+    },
+    { once: true },
+  );
 }
 
-/** The opening: a bar fills to 100% below the logo, which then dissolves as the page appears. */
+/** The opening: the logo powers on while a bar fills to 100% below it, then it dissolves as the page appears. */
 export function Intro({ field }: { field: string }) {
   return (
     <>
       <div className="intro dark" aria-hidden="true" data-nosnippet>
         <div className="intro-sheet absolute inset-0" />
         <div className="relative flex w-[min(68vw,20rem)] flex-col items-center">
-          <Image src={logo} alt="" sizes="320px" loading="eager" className="intro-logo h-auto w-full" />
+          <Logo preload play="intro" className="intro-logo w-full" />
           <div className="intro-rest mt-10 flex w-full flex-col items-center">
             <div className="h-2 w-full overflow-hidden rounded-full bg-secondary">
               <div className="intro-bar h-full rounded-full bg-primary" />
             </div>
-            <p className="intro-percent mt-3 font-semibold text-primary tabular-nums" />
             <p className="mt-6 whitespace-nowrap text-foreground sm:text-lg">{field}</p>
             <div className="mt-4 flex gap-2">
               {[0, 0.2, 0.4].map((delay) => (

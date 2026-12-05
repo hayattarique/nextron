@@ -18,7 +18,7 @@ export default function Footer({ t }: { t: Content }) {
     <footer className="dark border-t bg-background text-muted-foreground">
       <div className="container-page grid grid-cols-[2fr_3fr] gap-x-6 gap-y-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.2fr_0.6fr_1.2fr_1.5fr] lg:gap-12 lg:py-16">
         <div className="max-sm:col-span-2">
-          <Logo className="w-44" />
+          <Logo className="w-44" play="view" />
           <p className="mt-6 max-w-[34ch]">
             {t.footer.text}
           </p>

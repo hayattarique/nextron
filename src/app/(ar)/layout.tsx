@@ -1,9 +1,11 @@
 import { Alexandria } from 'next/font/google';
 import '../globals.css';
-import { Document } from '@/components/layout/Document';
+import { Document, documentMetadata } from '@/components/layout/Document';
 import { ar } from '@/content';
 
-export { metadata, viewport } from '@/components/layout/Document';
+export { viewport } from '@/components/layout/Document';
+
+export const metadata = documentMetadata(ar);
 
 const font = Alexandria({ subsets: ['arabic', 'latin'], variable: '--font-site', display: 'swap' });
 

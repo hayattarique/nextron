@@ -2,11 +2,16 @@ import type { Metadata, Viewport } from 'next';
 import { Intro } from '@/components/layout/Intro';
 import { MotionEffects } from '@/components/shared/MotionEffects';
 import { servicePath, type Content } from '@/content';
+import { InstallApp } from '@/components/layout/InstallApp';
 import { businessId, mapsHref, siteConfig } from '@/lib/config';
+import { appColor, manifestPath } from '@/lib/web-app';
 
-export const metadata: Metadata = {
+/** What every page shares, per language: the app manifest and the iPhone home screen settings follow the language. */
+export const documentMetadata = (t: Content): Metadata => ({
   metadataBase: new URL(siteConfig.url),
-  manifest: '/manifest.json',
+  manifest: manifestPath(t),
+  // Opens full screen from the iPhone home screen, named like the app.
+  appleWebApp: { capable: true, title: t.app.shortName, statusBarStyle: 'default' },
   // Lets Google show large image previews and full descriptions.
   robots: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 },
   formatDetection: { email: false, address: false, telephone: false },
@@ -17,10 +22,10 @@ export const metadata: Metadata = {
   },
   // Where the business is: Yanbu, Al Madinah Province, Saudi Arabia. Read by Bing and some regional directories.
   other: { 'geo.region': 'SA-03', 'geo.placename': 'Yanbu' },
-};
+});
 
 export const viewport: Viewport = {
-  themeColor: '#0a1f47',
+  themeColor: appColor,
 };
 
 /** The page shell shared by both languages. */
@@ -83,6 +88,7 @@ export function Document({ t, fontClass, children }: { t: Content; fontClass: st
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
         {children}
         <MotionEffects />
+        <InstallApp t={t.app} />
       </body>
     </html>
   );

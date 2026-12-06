@@ -28,6 +28,21 @@ export const en = {
     menuHint: 'Links to each part of the site',
     homeLink: 'Nextron home',
   },
+  /** The installable app: its name on the home screen, the install card and the offline page. */
+  app: {
+    name: 'Nextron Electrical & Instrumentation',
+    shortName: 'Nextron',
+    install: 'Install the Nextron app',
+    installText: 'Services and contact in one tap, right from your home screen.',
+    installButton: 'Install',
+    later: 'Not now',
+    iosText: 'Tap Share, then "Add to Home Screen".',
+    iosButton: 'Got it',
+    offlineTitle: "You're offline",
+    offlineText: 'Check your connection and try again. For urgent help, call us.',
+    retry: 'Try again',
+    call: 'Call',
+  },
   hero: {
     /** Shown above the headline, and part of it: tells search engines what the business is and where. */
     kicker: 'Electrical & instrumentation contractor in Yanbu, Saudi Arabia',

@@ -827,3 +827,8 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* The install card rises into view. */
+@keyframes nx-install-in {
+  from { opacity: 0; transform: translateY(1rem); }
+}
